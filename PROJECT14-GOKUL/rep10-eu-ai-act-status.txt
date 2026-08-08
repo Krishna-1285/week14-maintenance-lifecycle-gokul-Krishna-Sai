@@ -1,0 +1,141 @@
+Week 14 — Rep 10: EU AI Act Status
+Student: Gokul Krishna Sai
+System: AI IT Helpdesk Knowledge Assistant
+
+PURPOSE
+
+This checkpoint considers how regulatory requirements such as the EU AI
+Act can affect the maintenance lifecycle of an AI-enabled system.
+
+The AI IT Helpdesk Knowledge Assistant is intended to provide grounded
+answers to internal IT support questions. It is not designed to make
+autonomous employment, legal, security-policy, or other high-impact
+decisions.
+
+CURRENT SYSTEM STATUS
+
+System:
+AI IT Helpdesk Knowledge Assistant
+
+Current lifecycle stage:
+Evaluation
+
+Primary users:
+IT helpdesk analysts and internal employees
+
+Current intended use:
+Provide grounded answers based on approved internal IT documentation and
+retrieved knowledge-base content.
+
+Human oversight:
+Required
+
+Autonomous privileged actions:
+Not permitted
+
+Production approval:
+Not approved
+
+Risk acceptance:
+Not accepted
+
+
+EU AI ACT ASSESSMENT
+
+Based on the currently defined intended use, I would not automatically
+classify this internal helpdesk knowledge assistant as a high-risk AI
+system.
+
+However, this conclusion depends on how the system is actually deployed
+and used. The risk classification must be reassessed if its purpose,
+users, data, integrations, or decision authority materially change.
+
+For example, additional review would be necessary if the assistant were
+later used to make or materially influence employment decisions,
+employee evaluation, access-control decisions, or other consequential
+decisions covered by regulatory requirements.
+
+Therefore, regulatory classification should be treated as a lifecycle
+control rather than a one-time label.
+
+
+MAINTENANCE CHECKPOINTS
+
+The regulatory assessment should be reviewed when:
+
+1. the base model changes;
+2. the provider changes;
+3. the intended use changes;
+4. new users or business units are added;
+5. the knowledge/data sources materially change;
+6. autonomous capabilities are introduced;
+7. privileged system integrations are added;
+8. evaluation results reveal new risks; or
+9. applicable regulatory requirements change.
+
+
+REQUIRED GOVERNANCE EVIDENCE
+
+The following project artifacts support future regulatory review:
+
+- model_card.yaml documents purpose, scope, limitations, and human
+  oversight;
+
+- aibom.cdx.json identifies important AI dependencies;
+
+- agent-log.txt records AI assistance and human intervention;
+
+- model-migration-runbook.txt provides controlled migration and rollback
+  procedures;
+
+- configuration-drift evidence demonstrates monitoring of approved AI
+  settings; and
+
+- the change record preserves accountable human approval boundaries.
+
+
+HUMAN OVERSIGHT
+
+Human oversight is a required control for this system.
+
+The assistant must escalate unsupported, uncertain, security-sensitive,
+or privileged requests rather than independently taking consequential
+actions.
+
+AI may provide information and decision support, but an authorized human
+must remain responsible for decisions that create operational,
+organizational, security, or regulatory risk.
+
+
+REASSESSMENT TRIGGER
+
+A particularly important trigger is scope expansion.
+
+For example, if the helpdesk assistant were modified to automatically
+decide whether an employee should receive privileged administrative
+access, that would represent a significant change from knowledge
+assistance to consequential automated decision-making.
+
+Such a change should not be treated as an ordinary configuration update.
+It should trigger a new risk assessment, governance review, security
+review, evaluation process, and regulatory classification analysis
+before deployment.
+
+
+REFLECTION
+
+This exercise showed me that regulatory status is connected to the
+entire AI lifecycle. A system's risk profile can change even when its
+application name remains the same.
+
+Changes to intended use, model dependency, integrations, data, autonomy,
+or affected users can create new governance obligations. Maintenance
+therefore needs checkpoints that ask not only whether the system still
+works, but also whether the assumptions supporting its previous risk
+classification remain valid.
+
+I would not allow AI to make the final legal determination about whether
+the system falls into a particular regulatory category. AI can help
+identify relevant questions and organize evidence, but the final
+classification should be reviewed by appropriately authorized human
+governance and legal personnel.

@@ -1,0 +1,70 @@
+Week 14 — Rep 6: Governance-Grade Model Card
+Student: Gokul Krishna Sai
+
+MODEL SELECTION
+
+For this exercise, I created a model card for an AI IT Helpdesk
+Knowledge Assistant. The service uses retrieval-augmented generation
+to answer internal IT support questions from an approved knowledge
+base.
+
+I pinned the exact base-model identifier rather than using only a
+marketing name. This is necessary because governance, reproducibility,
+migration planning, and dependency tracking require identification of
+the exact model on which the service depends.
+
+
+MEASURED RESULTS VERSUS TARGETS
+
+I do not have a formal evaluation dataset and validated production
+measurements for this lab. Therefore, I did not represent hypothetical
+numbers as measured results.
+
+The evaluation status is explicitly recorded as targets_not_measured.
+Groundedness, hallucination rate, human-label agreement, and latency
+values are promotion targets that would have to be measured before
+production approval.
+
+
+FIELDS THAT BLOCK PROMOTION
+
+The following conditions would block promotion:
+
+1. Groundedness below the required threshold.
+2. Hallucination rate above the maximum threshold.
+3. Human-label agreement below the required threshold.
+4. P95 latency exceeding the approved target.
+5. A failed or incomplete security review.
+6. An unsuccessful rollback test.
+7. Missing production-data approval.
+8. Missing accountable human production approval.
+
+These are blocking conditions because production promotion should
+depend on evidence rather than simply whether the service starts
+successfully.
+
+
+WHY HUMAN_LABEL_AGREEMENT MATTERS
+
+human_label_agreement evaluates whether an automated evaluation or
+judge is sufficiently aligned with human assessment.
+
+An automated judge can produce consistent scores while still using an
+incorrect interpretation of quality. Comparing the judge with human
+labels provides evidence that the evaluation mechanism itself is
+credible.
+
+If human agreement is poor, I would not trust the automated judge as
+the sole basis for promotion. The evaluation method would need to be
+reviewed or recalibrated first.
+
+
+HUMAN ACCOUNTABILITY
+
+The model card deliberately leaves the authorized risk owner and
+production approval unresolved. AI can help organize evidence and
+identify missing governance fields, but it cannot approve itself for
+production or accept organizational risk.
+
+The accountable human must review the evaluation evidence, security
+status, operational readiness, and remaining risks before promotion.

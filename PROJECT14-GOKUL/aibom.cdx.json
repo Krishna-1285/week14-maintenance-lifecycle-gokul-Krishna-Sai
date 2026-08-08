@@ -1,0 +1,60 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:7d6c9f42-3b27-4c55-9b84-2e88c7451a10",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "ai-it-helpdesk-knowledge-assistant",
+      "version": "1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "name": "claude-sonnet-4-20250514",
+      "version": "20250514",
+      "properties": [
+        {
+          "name": "ai.provider",
+          "value": "Anthropic"
+        },
+        {
+          "name": "ai.lifecycle_stage",
+          "value": "evaluation"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "retrieval-layer",
+      "version": "helpdesk-rag-v1.0"
+    },
+    {
+      "type": "data",
+      "name": "approved-internal-it-knowledge-base",
+      "version": "controlled"
+    },
+    {
+      "type": "library",
+      "name": "prompt-template",
+      "version": "helpdesk-system-prompt-v1.0"
+    },
+    {
+      "type": "library",
+      "name": "serving-configuration",
+      "version": "1.0",
+      "properties": [
+        {
+          "name": "temperature",
+          "value": "0.3"
+        },
+        {
+          "name": "max_tokens",
+          "value": "600"
+        }
+      ]
+    }
+  ]
+}

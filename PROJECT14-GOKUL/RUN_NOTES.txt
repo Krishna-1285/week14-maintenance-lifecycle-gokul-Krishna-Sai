@@ -1,0 +1,170 @@
+WEEK 14 — RUN NOTES
+Student: Gokul Krishna Sai
+Project: AI IT Helpdesk Knowledge Assistant
+
+
+PURPOSE
+
+These notes document how to run and verify the main technical artifacts
+submitted in this repository. Commands were executed locally using WSL
+where Linux-based tools were required.
+
+
+==================================================
+REP 1 — CVE TRIAGE
+==================================================
+
+Command:
+
+python3 patch_triage.py cve_feed.json
+
+Purpose:
+Runs the deterministic vulnerability-prioritization script against the
+provided CVE feed.
+
+Expected behavior:
+The script ranks vulnerabilities using CVSS, KEV status, exposure, and
+fix availability.
+
+Evidence:
+Screenshots/Rep1-CVE-Triage-Success.png
+
+
+==================================================
+REP 4 — ANSIBLE CONFIGURATION
+==================================================
+
+Command:
+
+ansible-playbook site.yml
+
+Purpose:
+Applies the approved AI helpdesk configuration baseline.
+
+Expected result:
+The play completes with failed=0.
+
+
+Drift detection command:
+
+ansible-playbook site.yml --check --diff
+
+Purpose:
+Detects configuration differences without immediately applying the
+proposed correction.
+
+Observed drift:
+temperature=0.95 was identified as configuration drift from the approved
+baseline.
+
+Evidence:
+Screenshots/Rep4-Ansible-Drift-Diff.png
+Screenshots/Rep4-Ansible-Drift-Recap.png
+
+
+==================================================
+REP 6 — MODEL CARD
+==================================================
+
+File:
+
+model_card.yaml
+
+Purpose:
+Documents the AI system's exact model dependency, intended use,
+limitations, evaluation targets, promotion gates, human oversight, and
+retirement information.
+
+Important:
+Evaluation values identified as targets are not claimed as measured
+production results.
+
+
+==================================================
+REP 7 — AIBOM VALIDATION
+==================================================
+
+Command:
+
+python3 -m json.tool aibom.cdx.json > /dev/null &&
+echo "AIBOM JSON syntax: VALID"
+
+Observed result:
+
+AIBOM JSON syntax: VALID
+
+Purpose:
+Confirms that the AIBOM file contains syntactically valid JSON.
+
+Limitation:
+This command validates JSON syntax. It does not by itself prove complete
+CycloneDX schema conformance.
+
+
+Model-ID verification command:
+
+grep -rn "claude-sonnet-4-20250514" . \
+  --include="*.py" --include="*.yaml" --include="*.yml" \
+  --include="*.json" --include="*.txt"
+
+Purpose:
+Confirms that the exact base-model dependency is represented consistently
+across relevant project artifacts.
+
+Evidence:
+Screenshots/Rep7-AIBOM-JSON-Check.png
+
+
+==================================================
+REP 8 — MODEL MIGRATION INVENTORY
+==================================================
+
+Command:
+
+grep -rn "claude-sonnet-4-20250514\|claude-sonnet-4-6" . \
+  --include="*.py" --include="*.yaml" --include="*.yml" \
+  --include="*.json" --include="*.txt"
+
+Purpose:
+Identifies references to both the existing model dependency and successor
+candidate before migration.
+
+Observed result:
+References were identified across the model card, AIBOM, lifecycle plan,
+migration runbook, agent log, and reflection artifacts.
+
+Evidence:
+Screenshots/Rep8-Model-Inventory-Grep.png
+
+
+==================================================
+CAPSTONE LIFECYCLE PLAN
+==================================================
+
+File:
+
+LIFECYCLE_PLAN.txt
+
+Purpose:
+Consolidates the vulnerability, configuration, AI governance, AIBOM,
+migration, framework, regulatory, capacity, and retirement controls
+demonstrated throughout Reps 1–11.
+
+
+==================================================
+AI-HONESTY STATEMENT
+==================================================
+
+AI assistance was used to help organize explanations, documentation,
+governance structures, and reflection content.
+
+I personally executed and reviewed the local technical commands and
+evidence represented as completed in this repository.
+
+AI did not fabricate measured evaluation results, accept vulnerability
+or organizational risk, provide human signatures, authorize production
+promotion, make final legal or regulatory determinations, or approve
+retirement decisions.
+
+Detailed AI assistance and human-intervention notes are recorded in
+agent-log.txt.

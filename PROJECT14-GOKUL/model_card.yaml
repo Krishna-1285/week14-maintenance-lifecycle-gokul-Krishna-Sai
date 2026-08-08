@@ -1,0 +1,87 @@
+# Week 14 - Rep 6: Governance-Grade Model Card
+# Student: Gokul Krishna Sai
+
+model:
+  name: ai-it-helpdesk-knowledge-assistant
+  version: "1.0.0"
+  lifecycle_stage: evaluation
+
+base_model:
+  provider: Anthropic
+  model_id: "claude-sonnet-4-20250514"
+  pinned: true
+
+purpose:
+  intended_use: >
+    Provide grounded answers to internal IT support questions using
+    approved helpdesk documentation and retrieved knowledge-base content.
+  intended_users:
+    - IT helpdesk analysts
+    - internal employees
+  out_of_scope:
+    - autonomous account changes
+    - autonomous security-policy decisions
+    - legal or regulatory advice
+    - unsupervised privileged actions
+
+evaluation:
+  status: targets_not_measured
+  groundedness_target: 0.92
+  hallucination_rate_max_target: 0.04
+  human_label_agreement_target: 0.85
+  latency_p95_ms_target: 2200
+
+promotion_gates:
+  groundedness:
+    requirement: ">= 0.92"
+    blocking: true
+  hallucination_rate:
+    requirement: "<= 0.04"
+    blocking: true
+  human_label_agreement:
+    requirement: ">= 0.85"
+    blocking: true
+  latency_p95_ms:
+    requirement: "<= 2200"
+    blocking: true
+  security_review:
+    requirement: pass
+    blocking: true
+  rollback_test:
+    requirement: pass
+    blocking: true
+
+data:
+  retrieval_source: "approved-internal-it-knowledge-base"
+  contains_sensitive_data: false
+  production_data_approved: false
+
+behavior_configuration:
+  temperature: 0.3
+  max_tokens: 600
+  prompt_version: "helpdesk-system-prompt-v1.0"
+  retrieval_config_version: "helpdesk-rag-v1.0"
+
+human_oversight:
+  required: true
+  escalation_required_for:
+    - privileged access requests
+    - security incidents
+    - uncertain or unsupported answers
+    - requests outside approved scope
+
+risk:
+  risk_owner: "TBD - authorized human owner"
+  risk_acceptance_status: "not_accepted"
+  production_approval: "not_approved"
+
+audit:
+  model_card_version: "1.0"
+  immutable_record_required: true
+  storage_class: "WORM"
+
+retirement:
+  provider_retirement_date: "2026-06-15"
+  internal_retire_after: "2026-08-15"
+  successor_model_id: "claude-sonnet-4-6"
+  status: "migration_required"

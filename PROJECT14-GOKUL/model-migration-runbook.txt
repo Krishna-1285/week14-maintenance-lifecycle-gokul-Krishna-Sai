@@ -1,0 +1,221 @@
+Week 14 — Rep 8: Model Migration / Provider Exit Runbook
+Student: Gokul Krishna Sai
+System: AI IT Helpdesk Knowledge Assistant
+
+CURRENT DEPENDENCY
+
+Provider: Anthropic
+Current Model ID: claude-sonnet-4-20250514
+Successor Candidate: claude-sonnet-4-6
+Current Lifecycle Status: migration_required
+
+PURPOSE
+
+This runbook defines a controlled process for migrating the AI IT
+Helpdesk Knowledge Assistant away from its current base-model dependency.
+
+A model migration must not be treated as a simple identifier replacement.
+Changing the base model can affect response quality, groundedness,
+latency, token behavior, prompt interpretation, retrieval integration,
+and safety characteristics.
+
+The migration therefore requires inventory review, testing, approval,
+controlled rollout, monitoring, and a tested rollback path.
+
+
+1. MIGRATION TRIGGERS
+
+Begin the migration process when one or more of the following occurs:
+
+- provider announces model retirement or end-of-support;
+- current model becomes unavailable;
+- security or compliance requirements require replacement;
+- current model no longer satisfies approved evaluation thresholds;
+- provider terms or technical dependencies materially change; or
+- an authorized governance decision requires migration.
+
+
+2. DEPENDENCY DISCOVERY
+
+Before making changes, search the repository and AIBOM for references
+to the current model ID:
+
+claude-sonnet-4-20250514
+
+Review at minimum:
+
+- model_card.yaml
+- aibom.cdx.json
+- aibom-spdx-notes.txt
+- prompt configuration
+- retrieval configuration
+- deployment configuration
+- documentation and runbooks
+
+The migration must account for every operational reference rather than
+changing only one configuration file.
+
+
+3. SUCCESSOR QUALIFICATION
+
+The successor model must be evaluated before production promotion.
+
+Candidate:
+claude-sonnet-4-6
+
+The candidate is not automatically approved simply because it is newer.
+
+Required evaluation includes:
+
+- groundedness;
+- hallucination rate;
+- human-label agreement;
+- p95 latency;
+- IT helpdesk task quality;
+- retrieval compatibility;
+- prompt compatibility;
+- security review; and
+- rollback readiness.
+
+Targets should be compared with the promotion gates recorded in
+model_card.yaml.
+
+
+4. PROMPT AND RAG COMPATIBILITY
+
+Run the existing approved prompt and retrieval configuration against the
+candidate model.
+
+Check whether:
+
+- system instructions are interpreted consistently;
+- retrieved evidence is used correctly;
+- unsupported answers are appropriately limited;
+- escalation rules continue to work;
+- privileged actions remain outside scope; and
+- response formatting remains suitable for helpdesk users.
+
+Prompt changes required for the successor must receive a new prompt
+version rather than silently replacing the existing prompt.
+
+
+5. PRE-PRODUCTION TESTING
+
+Create a representative evaluation set containing normal helpdesk
+questions, ambiguous requests, unsupported requests, security-sensitive
+questions, and escalation scenarios.
+
+Compare the current model and candidate using the same evaluation set.
+
+Do not promote the candidate if blocking governance thresholds are not
+satisfied.
+
+
+6. CHANGE APPROVAL
+
+Prepare a formal change record containing:
+
+- reason for migration;
+- current and successor model IDs;
+- evaluation evidence;
+- known behavioral differences;
+- security-review status;
+- deployment window;
+- monitoring plan;
+- rollback criteria; and
+- accountable human approver.
+
+AI may summarize this evidence but must not fabricate human approval.
+
+
+7. CONTROLLED ROLLOUT
+
+Use a staged rollout rather than immediately replacing the current model
+for every request.
+
+Recommended stages:
+
+Stage 1: Development validation
+Stage 2: Controlled test environment
+Stage 3: Limited production/canary traffic
+Stage 4: Expanded production traffic
+Stage 5: Full production after approval
+
+Monitor quality and operational metrics at every stage.
+
+
+8. ROLLBACK TRIGGERS
+
+Rollback should be considered if:
+
+- groundedness falls below the approved threshold;
+- hallucination rate exceeds the approved limit;
+- human-label agreement becomes unacceptable;
+- p95 latency exceeds the approved threshold;
+- retrieval behavior materially degrades;
+- security or policy controls fail;
+- users experience significant functional regression; or
+- an unexpected provider/API incompatibility appears.
+
+
+9. ROLLBACK PROCEDURE
+
+If a rollback trigger occurs:
+
+1. Stop expansion of the successor model.
+2. Route new requests back to the previous approved model if it remains
+   available.
+3. Restore the previous model, prompt, retrieval, and serving
+   configuration.
+4. Verify application and retrieval health.
+5. Execute critical regression tests.
+6. Review logs and monitoring results.
+7. Record the reason and result of the rollback.
+8. Open a follow-up investigation before another migration attempt.
+
+If the previous provider model is no longer available, activate the
+approved contingency model or temporarily restrict the AI capability
+rather than silently operating an unvalidated replacement.
+
+
+10. INVENTORY AND GOVERNANCE UPDATE
+
+After successful migration:
+
+- update model_card.yaml;
+- update aibom.cdx.json;
+- update the SPDX-style inventory;
+- record the new exact model ID;
+- record new evaluation evidence;
+- update prompt/retrieval versions if changed;
+- preserve the previous model record for audit purposes; and
+- document the migration decision and human approval.
+
+
+11. RETIREMENT OF OLD DEPENDENCY
+
+Do not delete historical evidence when the old model is retired.
+
+Preserve:
+
+- previous model card;
+- previous AIBOM;
+- evaluation results;
+- migration evidence;
+- change approvals;
+- rollback evidence; and
+- relevant operational logs.
+
+Historical records support auditability and investigation of decisions
+made while the retired model was in service.
+
+
+HUMAN ACCOUNTABILITY
+
+AI can assist with dependency discovery, test-case generation, comparison
+of evaluation results, and preparation of migration documentation.
+
+AI must not independently approve the successor model, accept residual
+risk, or authorize production promotion.
+
+The final migration decision belongs to an authorized human owner.

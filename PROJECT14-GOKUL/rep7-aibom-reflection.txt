@@ -1,0 +1,113 @@
+Week 14 — Rep 7: AI Bill of Materials (AIBOM)
+Student: Gokul Krishna Sai
+
+PURPOSE
+
+For this rep, I created an AI Bill of Materials (AIBOM) for the AI IT
+Helpdesk Knowledge Assistant. The purpose of the AIBOM is to provide a
+traceable inventory of the AI-specific components that influence the
+system's operation and behavior.
+
+The inventory complements a traditional software bill of materials
+because an AI application depends on more than ordinary software
+libraries. Its behavior can also depend on the exact base model, prompt
+configuration, retrieval layer, knowledge sources, and inference
+settings.
+
+
+MODEL DEPENDENCY
+
+The current base-model dependency is:
+
+Provider: Anthropic
+Model ID: claude-sonnet-4-20250514
+
+I used the exact model identifier rather than only a general product
+name. The same identifier is recorded in model_card.yaml,
+aibom.cdx.json, and aibom-spdx-notes.txt.
+
+I verified this consistency by searching the project files for the
+model ID.
+
+
+AIBOM COMPONENTS
+
+The AIBOM records several components of the behavior-producing AI stack:
+
+1. Base Model
+   claude-sonnet-4-20250514 is recorded as the machine-learning model
+   dependency.
+
+2. Retrieval Layer
+   helpdesk-rag-v1.0 represents the retrieval component responsible for
+   obtaining approved internal IT knowledge.
+
+3. Knowledge Source
+   approved-internal-it-knowledge-base represents the controlled source
+   material used to ground helpdesk responses.
+
+4. Prompt Configuration
+   helpdesk-system-prompt-v1.0 identifies the versioned behavioral
+   instructions supplied to the model.
+
+5. Serving Configuration
+   The inventory records temperature=0.3 and max_tokens=600 as controlled
+   generation settings.
+
+
+VALIDATION
+
+I validated aibom.cdx.json locally using Python's JSON parser.
+
+The validation returned:
+
+AIBOM JSON syntax: VALID
+
+I also searched the repository for:
+
+claude-sonnet-4-20250514
+
+The search identified the same base-model dependency in:
+
+aibom-spdx-notes.txt
+aibom.cdx.json
+model_card.yaml
+
+This provides evidence that the model inventory is consistent with the
+governance model card.
+
+
+WHY AIBOM MATTERS
+
+An AIBOM improves traceability when an AI dependency changes or must be
+retired. If the current model becomes unavailable, the inventory helps
+identify which application and governance artifacts depend on that
+model.
+
+It also supports incident analysis. If AI behavior changes unexpectedly,
+an administrator can examine not only application code but also the
+model ID, prompt version, retrieval configuration, knowledge source, and
+serving parameters.
+
+This is important because an AI system can change behavior even when its
+main application source code has not changed.
+
+
+REFLECTION
+
+The most important lesson from this exercise is that AI asset inventory
+must cover the complete behavior-producing stack.
+
+Recording only the application package would not provide enough evidence
+to reproduce or investigate the AI helpdesk assistant. The exact model,
+retrieval configuration, prompt, knowledge source, and generation
+settings all contribute to system behavior.
+
+The AIBOM therefore creates a traceable relationship between the deployed
+AI service and its important dependencies. This information can support
+future migration, governance review, incident response, and retirement
+planning.
+
+AI assisted me in organizing the inventory structure, but I personally
+validated the JSON and verified the model-ID references in my local
+repository.

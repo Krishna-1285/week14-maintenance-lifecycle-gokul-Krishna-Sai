@@ -1,0 +1,257 @@
+Rep 1
+
+AI assistance used:
+I used ChatGPT to help interpret the deterministic CVE fields and
+organize my prediction and post-run reflection.
+
+Work I performed:
+I recorded my prediction before execution, ran patch_triage.py myself,
+reviewed the actual output, and compared it with my prediction.
+
+Human accountability:
+AI did not approve the maintenance schedule or accept vulnerability risk.
+
+
+Rep 2
+
+AI assistance used:
+I used ChatGPT to rank the same CVE feed and compare its interpretation
+with patch_triage.py.
+
+AI difference observed:
+The AI agreed with the first three deterministic priorities but treated
+CVE-2026-10588 as an immediate mitigation case because no fix is
+available, rather than describing it simply as a low-risk issue.
+
+AI limitation:
+The AI did not have verified information about business criticality,
+dependencies, compensating controls, or asset sensitivity beyond the
+supplied feed.
+
+Human intervention:
+I reviewed the AI recommendation against cve_feed.json and the
+deterministic scorer. I retained responsibility for deciding which
+recommendation I would act on.
+
+Rep 3
+
+AI assistance used:
+I used ChatGPT to help structure the emergency change record and identify
+the information required for implementation, validation, and rollback.
+
+Human intervention:
+I reviewed the proposed procedure and retained the human risk-acceptance
+fields as intentionally unsigned.
+
+AI boundary:
+AI may assist with technical analysis and drafting, but it cannot provide
+or fabricate the identity, signature, date, or authorization of the
+human who accepts organizational risk.
+
+What I learned:
+A reversible technical procedure and a documented human approval trail
+are both necessary for accountable change management.
+
+Rep 4 — Configuration Drift Detection
+
+AI assistance used:
+I used ChatGPT to help structure the Ansible configuration-drift
+exercise and explain how --check and --diff support safe drift
+detection.
+
+Work I performed:
+I personally ran the Ansible playbook to establish the approved
+configuration baseline. I then deliberately added temperature=0.95
+to /tmp/gokul-ai-helpdesk/service.conf and executed:
+
+ansible-playbook site.yml --check --diff
+
+Observed result:
+Ansible detected temperature=0.95 as configuration drift. The diff
+showed that the unauthorized line would be removed to return the file
+to its approved baseline. The dry run completed successfully with
+failed=0 and reported one required change.
+
+Where AI was limited:
+AI could explain the expected behavior of the playbook, but it could
+not independently verify my local system state. I personally reviewed
+the terminal output and confirmed that the actual diff matched the
+configuration change I introduced.
+
+Human intervention:
+I inspected the detected delta and determined that it represented
+unauthorized drift from the approved temperature=0.3 baseline.
+
+Accountability:
+AI did not authorize or perform production remediation. I retained
+responsibility for determining whether configuration drift should be
+investigated, approved, or corrected.
+
+
+Rep 5
+
+AI assistance used:
+I used ChatGPT to help organize examples of AI-serving configuration drift
+and explain how each change can affect model output or throughput.
+
+Human intervention:
+I reviewed the examples and connected them to the deliberate temperature
+drift I detected in Rep 4.
+
+What I learned:
+Traditional uptime does not prove that an AI system is behaving according
+to its approved baseline. Prompts, serving flags, quantization settings,
+drivers, and other runtime components can alter behavior while the service
+remains available.
+
+Accountability:
+AI assisted with explanation and organization. I retained responsibility
+for identifying which components belong in the controlled configuration
+baseline.
+
+Rep 6 — Governance-Grade Model Card
+
+AI assistance used:
+I used ChatGPT to help organize the model-card structure and identify
+fields relevant to evaluation, promotion gates, human oversight, and
+retirement.
+
+Where AI was limited:
+AI could suggest governance fields and target structures, but it could
+not provide genuine measured evaluation results for a test that I had
+not performed.
+
+Human intervention:
+I deliberately classified the evaluation values as targets_not_measured
+rather than presenting them as measured performance. I also retained
+human approval and risk ownership as unresolved accountable fields.
+
+Accountability:
+AI did not approve the AI IT Helpdesk Knowledge Assistant for
+production, accept organizational risk, or provide a human sign-off.
+Those decisions remain the responsibility of an authorized human.
+
+Rep 7 — AI Bill of Materials
+
+AI assistance used:
+I used ChatGPT to help organize the AI asset inventory in CycloneDX JSON
+and an SPDX-style human-readable representation.
+
+Work I performed:
+I reviewed the inventory against my model card, saved the AIBOM files,
+validated the JSON syntax locally, and searched the project for the exact
+base-model identifier.
+
+Human verification:
+I confirmed that claude-sonnet-4-20250514 is consistently represented
+as the current base-model dependency in the Rep 6 model card and Rep 7
+inventory.
+
+AI limitation:
+AI could help structure the inventory, but it could not independently
+verify the files in my local repository or claim that local validation
+had succeeded.
+
+Accountability:
+I personally executed the validation and reviewed the resulting evidence.
+
+Rep 8 — Model Migration / Provider Exit
+
+AI assistance used:
+I used ChatGPT to help organize the migration runbook, identify migration
+stages, and define rollback considerations.
+
+Work I performed:
+I connected the migration procedure to the exact base-model dependency
+identified in my Rep 7 AIBOM and reviewed the proposed migration and
+rollback sequence.
+
+Where AI was limited:
+AI could propose a migration process, but it could not produce genuine
+evaluation evidence, authorize the successor model, or verify that a
+production migration had occurred.
+
+Human intervention:
+I retained evaluation, change approval, production promotion, and risk
+acceptance as human-controlled decisions.
+
+Accountability:
+The successor model is a migration candidate, not an automatically
+approved production model. Final promotion requires documented evidence
+and authorized human approval.
+
+Rep 9 — Framework Mapping
+
+AI assistance used:
+I used ChatGPT to help organize the relationships between my project
+artifacts and recognized security and AI-governance control areas.
+
+Work I performed:
+I reviewed the controls implemented in Reps 1 through 8 and connected
+the project evidence to vulnerability management, configuration
+management, AI governance, supply-chain inventory, migration planning,
+and human accountability.
+
+Where AI was limited:
+AI could help explain conceptual relationships, but it could not prove
+that my organization formally complies with a framework based on this
+lab exercise.
+
+Human intervention:
+I treated the framework references as mappings of control intent rather
+than claiming formal certification or compliance.
+
+Accountability:
+I retained responsibility for explaining how the controls demonstrated
+in my project relate to the selected governance and security practices.
+
+Rep 10 — EU AI Act Status
+
+AI assistance used:
+I used ChatGPT to help organize a regulatory lifecycle checkpoint for
+the AI IT Helpdesk Knowledge Assistant.
+
+Work I performed:
+I reviewed the system's intended use, out-of-scope activities, human
+oversight requirements, lifecycle status, and existing governance
+artifacts.
+
+Where AI was limited:
+AI could help identify regulatory review questions, but it could not
+provide an authoritative legal classification or organizational legal
+approval.
+
+Human intervention:
+I treated the current classification as an assessment based on the
+defined use case rather than a permanent legal determination. I
+identified scope expansion and consequential automated decisions as
+triggers for reassessment.
+
+Accountability:
+Final regulatory interpretation, risk acceptance, and production
+authorization remain with appropriately authorized human personnel.
+
+Rep 11 — Capacity and Retirement
+
+AI assistance used:
+I used ChatGPT to help organize the model-registry review and distinguish
+live, rollback-reserve, and cast-away lifecycle states.
+
+Work I performed:
+I reviewed the hypothetical registry, assigned a lifecycle purpose to
+each version, and established a retire_after date for the obsolete
+experimental model.
+
+Where AI was limited:
+AI could suggest retirement criteria but could not determine my
+organization's actual retention requirements or authorize destruction
+of operational or governance records.
+
+Human intervention:
+I distinguished retirement of the operational artifact from preservation
+of model cards, AIBOMs, evaluation evidence, approvals, and other audit
+records.
+
+Accountability:
+Final retirement and records-disposition decisions remain with an
+authorized human owner.

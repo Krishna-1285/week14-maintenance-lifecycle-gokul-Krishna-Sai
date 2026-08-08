@@ -1,0 +1,119 @@
+Week 14 — Rep 4: Configuration Drift Detection
+Student: Gokul Krishna Sai
+
+PREDICTION BEFORE MEASUREMENT
+
+Before running the Ansible dry run, I expected Ansible to detect the
+temperature=0.95 line that I deliberately added to the AI helpdesk
+configuration. The approved baseline in site.yml specifies
+temperature=0.3, so the additional value represented configuration
+drift.
+
+I expected the --check option to identify the difference without
+remediating it, while --diff would display the exact difference between
+the current configuration and the approved baseline.
+
+
+ACTUAL RESULT
+
+I executed:
+
+ansible-playbook site.yml --check --diff
+
+The command completed successfully with failed=0 and reported one
+required change. Ansible detected the deliberately introduced
+temperature=0.95 setting as configuration drift.
+
+The dry-run output showed:
+
+--- before: /tmp/gokul-ai-helpdesk/service.conf
++++ after: /tmp/gokul-ai-helpdesk/service.conf
+
+The diff also displayed:
+
+-temperature=0.95
+
+This confirmed that the actual configuration no longer matched the
+desired configuration defined in site.yml.
+
+
+DIFF EXPLANATION
+
+The "--- before" line identifies the configuration as it currently
+exists on the managed system.
+
+The "+++ after" line represents the desired configuration that Ansible
+would produce if remediation were allowed.
+
+The unchanged line:
+
+service=ai-helpdesk-assistant
+
+identifies the AI service and shows that its service identity did not
+drift.
+
+The unchanged line:
+
+temperature=0.3
+
+represents the approved generation-temperature baseline.
+
+The unchanged line:
+
+max_tokens=600
+
+represents the approved maximum output-token configuration.
+
+The line:
+
+-temperature=0.95
+
+is the important drift evidence. The minus symbol indicates that this
+line exists in the current configuration but does not belong in the
+desired state. Ansible therefore proposes removing it.
+
+
+WHY --CHECK IS THE RIGHT DEFAULT
+
+Using --check is the appropriate default when detecting configuration
+drift because detection and remediation should be separate decisions.
+
+A dry run allows the administrator to inspect a proposed change before
+the system is modified. This reduces the possibility of automatically
+removing a configuration that may require investigation, approval, or
+coordination with another team.
+
+The --diff option strengthens this process by showing exactly what
+differs between the current and desired states. Together, --check and
+--diff provide reviewable evidence before remediation occurs.
+
+
+AI-SPECIFIC SIGNIFICANCE
+
+Configuration drift is particularly important for AI systems because a
+service can remain technically healthy while its behavior changes.
+
+For example, changing the AI helpdesk assistant's temperature from 0.3
+to 0.95 could make generated responses more variable even though the
+API remains available, the process remains running, and traditional
+health monitoring reports no failure.
+
+Therefore, AI configuration management must evaluate behavioral
+configuration as well as system availability. Parameters capable of
+changing model output should be treated as controlled configuration.
+
+
+REFLECTION
+
+This exercise demonstrated that configuration management is not simply
+about keeping a service online. It is also about maintaining a known and
+approved state.
+
+By deliberately introducing temperature=0.95 and then running Ansible in
+--check --diff mode, I was able to observe the difference without
+automatically changing the system.
+
+I would review the detected delta, determine whether it was authorized,
+evaluate its operational and behavioral impact, and obtain any required
+approval before allowing Ansible to remediate it. This preserves both
+technical control and human accountability.

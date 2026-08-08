@@ -1,0 +1,28 @@
+Week 14 — Rep 8: Model Migration Reflection
+Student: Gokul Krishna Sai
+
+The most important lesson from this rep is that replacing an AI model is
+not equivalent to updating an ordinary package version. The base model is
+part of the behavior-producing system, so changing it can affect quality,
+latency, groundedness, prompt interpretation, retrieval behavior, and
+safety controls.
+
+Rep 7 showed why the AIBOM is useful during migration. Searching for the
+exact model ID identified the artifacts that depend on
+claude-sonnet-4-20250514. This creates a traceable starting point for a
+provider-exit or retirement event.
+
+I would not automatically promote claude-sonnet-4-6 simply because it is
+identified as the successor candidate. It must first satisfy the
+evaluation and governance gates defined in the model card. A staged
+rollout and tested rollback procedure reduce the risk of discovering a
+behavioral incompatibility only after full deployment.
+
+The most important human decision is production approval. AI can assist
+with inventory searches, test generation, evidence comparison, and
+documentation, but it cannot determine that organizational residual risk
+is acceptable. That decision requires an accountable human owner.
+
+Migration is complete only when the new model has been validated,
+approved, deployed successfully, reflected in the AIBOM and model card,
+and supported by preserved evidence of the previous configuration.

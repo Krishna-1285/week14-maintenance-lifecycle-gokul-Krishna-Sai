@@ -1,0 +1,56 @@
+Week 14 — Rep 2: AI-Assisted CVE Triage
+Student: Gokul Krishna Sai
+
+AI Ranking
+
+I used an AI assistant to review the same cve_feed.json used by the
+deterministic patch_triage.py scorer.
+
+The AI-assisted ranking was:
+
+1. CVE-2026-10122 — Patch within 24 hours
+2. CVE-2026-10733 — Patch this week
+3. CVE-2026-10477 — Patch in the next maintenance window
+4. CVE-2026-10588 — Mitigate immediately and monitor for a vendor fix
+5. CVE-2026-10610 — Track and defer
+
+Comparison with the Deterministic Scorer
+
+The AI and patch_triage.py agreed on the first three priorities.
+CVE-2026-10122 remained the most urgent because it combines critical
+severity, active exploitation, internet exposure, and an available fix.
+
+The main difference appeared with CVE-2026-10588. The deterministic
+scorer placed it in the LOW tier because has_fix is false. This does not
+mean the vulnerability is harmless. It means that there is currently no
+patch to rush into production.
+
+The AI recommendation therefore treated CVE-2026-10588 as an immediate
+mitigation case rather than an immediate patch case. Appropriate actions
+could include restricting access to the affected system, increasing
+monitoring, applying vendor-recommended workarounds, and watching for a
+future security update.
+
+AI Assumptions and Limitations
+
+The AI did not have evidence about business criticality, downstream
+dependencies, asset sensitivity, compensating controls, or actual attack
+paths beyond the fields in cve_feed.json. I therefore did not treat any
+unsupported assumptions about those factors as facts.
+
+I also verified the has_fix field before recommending action. This is
+important because recommending an urgent patch for CVE-2026-10588 would
+be misleading when the supplied data explicitly states that no vendor
+fix exists.
+
+Human Decision
+
+I would use the deterministic scorer as the auditable baseline because
+its rules are transparent and repeatable. I would use AI as a second
+analytical layer to interpret unusual cases, such as a serious
+vulnerability without a patch.
+
+The final maintenance schedule must still be owned by a human
+administrator because vulnerability priority depends on verified
+organizational context that neither the deterministic script nor an AI
+assistant can fully infer from this feed alone.

@@ -1,0 +1,83 @@
+Week 14 — Rep 5: AI Serving Configuration Drift
+Student: Gokul Krishna Sai
+
+AI SERVING CHANGES THAT CAN ALTER OUTPUT OR THROUGHPUT
+
+An AI service can remain available and still behave differently from its
+approved baseline. Traditional monitoring may show that the process is
+running, the endpoint returns HTTP 200, and the host has normal CPU or GPU
+utilization, while changes in the AI serving stack affect output quality,
+latency, or throughput.
+
+1. Quantization-Library Version Change
+
+A change in the quantization library or quantization method can alter how
+model weights are represented during inference. Lower-precision formats can
+reduce memory consumption and increase throughput, but they can also change
+numerical behavior and potentially affect response quality.
+
+For an AI helpdesk assistant, this could mean faster responses while some
+answers become less stable or less precise. Traditional service-health
+checks may still report the application as healthy because the API remains
+available.
+
+Therefore, the quantization library, version, precision format, and relevant
+settings should be part of the controlled configuration baseline.
+
+
+2. Serving-Engine Flag Change
+
+Serving-engine flags can change batching, concurrency, context length,
+token limits, caching, or scheduling behavior.
+
+For example, increasing batch size may improve total throughput during high
+demand, but it can also increase the time an individual user waits for a
+response. Similarly, changing a token or context setting may shorten answers
+or change how much retrieved knowledge is considered.
+
+The application can remain technically healthy while users experience a
+different service. For this reason, serving-engine flags must be versioned,
+reviewed, tested, and changed through the same controlled process as other
+production configuration.
+
+
+3. GPU Driver or Runtime Upgrade
+
+A GPU driver or runtime upgrade can change performance, compatibility,
+memory behavior, and the way inference software interacts with the hardware.
+
+The AI helpdesk service may continue to start and respond after the upgrade,
+but latency, throughput, memory consumption, or numerical behavior may
+change. These effects may not appear in a simple uptime check.
+
+Therefore, GPU driver versions, CUDA/runtime versions, and compatible
+serving libraries should be pinned and tested as part of the AI serving
+baseline.
+
+
+REFLECTION
+
+Configuration management for an AI system must version the whole
+behavior-producing stack rather than only application source code.
+
+The behavior-producing stack includes the exact base-model ID, model
+weights, prompt templates, retrieval settings, generation parameters,
+quantization implementation, serving-engine configuration, runtime
+libraries, GPU drivers, and other dependencies that can influence outputs
+or performance.
+
+This connects directly to the prompt-versioning trap described in Chapter
+14. If a prompt changes but the application version remains the same, the
+system can produce meaningfully different responses even though the source
+code appears unchanged. Without a recorded prompt version, reproducing an
+earlier answer or explaining a behavior change becomes difficult.
+
+The same principle applies to the configuration drift I observed in Rep 4.
+The approved temperature was 0.3, but I deliberately introduced
+temperature=0.95. The system could still remain online even though the
+generation behavior would likely become less deterministic.
+
+For the AI helpdesk assistant, I would therefore treat every component that
+can alter output or throughput as part of the controlled baseline. A system
+is not truly unchanged simply because the application process remains
+healthy.

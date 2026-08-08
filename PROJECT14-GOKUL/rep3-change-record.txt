@@ -1,0 +1,200 @@
+Week 14 — Rep 3: Emergency Patch Change Record
+Student: Gokul Krishna Sai
+
+CHANGE ID
+CHG-W14-001
+
+CHANGE TITLE
+Emergency Remediation of CVE-2026-10122
+
+CHANGE TYPE
+Emergency Security Change
+
+WHO
+
+Change Owner:
+Gokul Krishna Sai — Student/System Administrator for this lab
+
+Technical Implementer:
+System Administrator
+
+Production Approval:
+Authorized Human Change Approver
+
+Risk Acceptance Authority:
+Authorized Human System/Business Owner
+
+
+WHAT
+
+Apply the vendor-approved security update that remediates
+CVE-2026-10122 on affected systems after confirming that the installed
+software version is vulnerable and that the update applies to the
+environment.
+
+The change includes:
+
+- identifying affected hosts;
+- confirming the approved patch/package;
+- preserving the current configuration;
+- taking the required backup or recovery snapshot;
+- applying the security update;
+- restarting affected services when required;
+- validating service availability and application behavior; and
+- recording the final result in the change record.
+
+
+WHY
+
+The deterministic triage performed in Rep 1 classified
+CVE-2026-10122 as EMERGENCY.
+
+The vulnerability has a CVSS score of 9.8, is identified as actively
+exploited through KEV, is internet-facing in the supplied scenario,
+and has an available fix.
+
+These factors create a materially higher risk of exploitation and
+justify accelerated remediation rather than waiting for the normal
+maintenance cycle.
+
+
+WHEN
+
+Target remediation window:
+Within 24 hours of emergency classification.
+
+Proposed implementation:
+During the earliest approved emergency maintenance window.
+
+The exact production start time must be approved by the accountable
+human change authority after considering service availability and
+business impact.
+
+
+PRE-CHANGE CHECKS
+
+Before implementation:
+
+1. Confirm the affected asset and vulnerable version.
+2. Verify the patch against the authoritative vendor advisory.
+3. Confirm that the patch is intended for the deployed platform.
+4. Record the current software and configuration versions.
+5. Create or verify a known-good backup/snapshot.
+6. Confirm administrative access and rollback capability.
+7. Notify relevant stakeholders.
+8. Record baseline service-health information.
+
+
+IMPLEMENTATION PLAN
+
+1. Open the approved emergency change window.
+2. Verify that backup and rollback prerequisites are available.
+3. Apply the approved security update to the affected system.
+4. Restart the affected service or host if required.
+5. Verify that the patched version is installed.
+6. Run service-health and application checks.
+7. Review logs for new errors or abnormal behavior.
+8. Record the implementation result and evidence.
+
+
+VALIDATION
+
+The change is successful when:
+
+- the vulnerable version is no longer active;
+- the service starts normally;
+- required application functions pass;
+- monitoring does not show unexpected errors;
+- connectivity remains available as expected; and
+- no unacceptable regression is detected.
+
+
+ROLLBACK TRIGGERS
+
+Rollback will begin if:
+
+- the service fails to start;
+- critical functionality becomes unavailable;
+- unacceptable errors appear after patching;
+- the patch creates a compatibility problem; or
+- validation does not meet the approved success criteria.
+
+
+ROLLBACK PLAN
+
+If a rollback trigger occurs:
+
+1. Stop further rollout immediately.
+2. Remove or reverse the update using the supported recovery method.
+3. Restore the known-good package, configuration, backup, or snapshot.
+4. Restart the affected service.
+5. Verify that the previous known-good state is restored.
+6. Re-run health and application checks.
+7. Document the rollback result.
+8. Reassess vulnerability exposure and implement compensating controls
+   until another remediation attempt is approved.
+
+
+DEFERRED CVE RISK ACCEPTANCE
+
+CVE-2026-10588 has no available fix in the supplied feed. Therefore,
+the appropriate action is mitigation and monitoring rather than
+pretending that an immediate patch can be applied.
+
+Possible compensating controls include:
+
+- reducing unnecessary exposure;
+- restricting access;
+- increasing security monitoring;
+- applying verified vendor workarounds when available; and
+- monitoring for release of an official fix.
+
+Risk accepted by: __________________________________
+
+Role: ______________________________________________
+
+Date: ______________________________________________
+
+Review/Expiration Date: _____________________________
+
+Reason for acceptance:
+____________________________________________________
+____________________________________________________
+
+IMPORTANT:
+These fields must be completed by the authorized human risk owner.
+An AI assistant must not fabricate the person's identity, approval,
+signature, or acceptance date.
+
+
+POST-CHANGE RECORD
+
+Implementation result: ______________________________
+
+Validation result: __________________________________
+
+Rollback required: Yes / No
+
+Evidence location: __________________________________
+
+Change closed by: ___________________________________
+
+Closure date: _______________________________________
+
+
+REFLECTION
+
+The field an AI must never complete is the human risk-acceptance
+sign-off, particularly the accountable person's identity and date.
+
+That signature is important because it establishes who knowingly
+accepted responsibility for leaving a documented risk unresolved.
+Technical analysis can explain the vulnerability and AI can assist in
+summarizing possible mitigation options, but neither one has the
+organizational authority to accept business risk.
+
+A named and dated human approval creates an accountable decision.
+Without that authorization, an unresolved vulnerability may simply be
+the result of an undocumented omission or accident. This is why the
+risk-acceptance signature represents a boundary between AI-assisted
+decision support and accountable human governance.

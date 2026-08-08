@@ -1,0 +1,64 @@
+Week 14 — Rep 7: SPDX-Style AI Asset Inventory
+Student: Gokul Krishna Sai
+
+Document Name:
+AI IT Helpdesk Knowledge Assistant AIBOM
+
+Application:
+ai-it-helpdesk-knowledge-assistant
+
+Application Version:
+1.0.0
+
+AI ASSET 1
+Type: Machine Learning Model
+Provider: Anthropic
+Model ID: claude-sonnet-4-20250514
+Version: 20250514
+Lifecycle Stage: evaluation
+Purpose: Base generative model used by the internal helpdesk assistant.
+
+AI ASSET 2
+Type: Retrieval Component
+Name: retrieval-layer
+Version: helpdesk-rag-v1.0
+Purpose: Retrieves approved internal IT knowledge for grounded responses.
+
+AI ASSET 3
+Type: Data / Knowledge Source
+Name: approved-internal-it-knowledge-base
+Version: controlled
+Purpose: Provides authorized source material for helpdesk responses.
+
+AI ASSET 4
+Type: Prompt Configuration
+Name: prompt-template
+Version: helpdesk-system-prompt-v1.0
+Purpose: Defines the system-level instructions and behavioral boundaries.
+
+AI ASSET 5
+Type: Serving Configuration
+Name: serving-configuration
+Version: 1.0
+Temperature: 0.3
+Maximum Tokens: 600
+Purpose: Controls generation behavior and output limits.
+
+WHY THE MODEL ID MATTERS
+
+The exact base-model identifier is a supply-chain dependency, not merely
+a descriptive product name. If the provider retires or changes the model,
+the helpdesk application may require migration, regression testing, and
+new governance approval.
+
+WHY AI-SPECIFIC ASSETS BELONG IN THE BOM
+
+Traditional software inventories often focus on application packages and
+libraries. An AI system also depends on model IDs, prompt versions,
+retrieval configurations, knowledge sources, and serving parameters.
+Changes to these assets can alter system behavior without changing the
+main application source code.
+
+The AIBOM therefore provides an inventory that can be compared with the
+model card and used during dependency review, migration, incident
+analysis, and retirement planning.

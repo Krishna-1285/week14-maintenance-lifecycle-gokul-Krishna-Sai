@@ -1,0 +1,186 @@
+Week 14 — Rep 11: Capacity and Retirement
+Student: Gokul Krishna Sai
+System: AI IT Helpdesk Knowledge Assistant
+
+PURPOSE
+
+AI lifecycle management requires deliberate decisions about which model
+versions remain active, which versions are temporarily retained for
+rollback, and which versions should be removed from operational use.
+
+Keeping every historical model indefinitely increases storage,
+governance, security, and operational complexity. Retirement therefore
+needs to be an intentional lifecycle decision rather than an accidental
+result of running out of capacity.
+
+
+MODEL REGISTRY REVIEW
+
+For this lab, I maintain three lifecycle positions in the hypothetical
+model registry.
+
+MODEL VERSION 1
+
+Model ID:
+claude-sonnet-4-6
+
+Status:
+LIVE
+
+Purpose:
+This is the successor candidate intended to become the approved model
+for the AI IT Helpdesk Knowledge Assistant after all evaluation,
+security, rollback, and human-approval gates are satisfied.
+
+Retention Decision:
+KEEP
+
+Reason:
+The model represents the target operating version for the next
+lifecycle state. Production use remains conditional on successful
+promotion evidence and authorized human approval.
+
+
+MODEL VERSION 2
+
+Model ID:
+claude-sonnet-4-20250514
+
+Status:
+ROLLBACK-RESERVE / MIGRATION SOURCE
+
+Purpose:
+This is the model dependency documented in the original model card and
+AIBOM.
+
+Retention Decision:
+TEMPORARILY KEEP
+
+Reason:
+During a controlled migration, the previous configuration may need to
+remain available for comparison, evidence preservation, or rollback
+while the successor is being validated.
+
+This does not mean it should remain indefinitely.
+
+
+MODEL VERSION 3
+
+Model ID:
+helpdesk-model-experimental-v0
+
+Status:
+CAST AWAY
+
+Purpose:
+This represents an obsolete experimental version that is no longer
+needed for production, rollback, evaluation, or audit reproduction.
+
+Retention Decision:
+CAST AWAY
+
+retire_after:
+2026-08-31
+
+Reason:
+The version has no continuing operational purpose. Keeping it in the
+active registry would increase clutter and create uncertainty about
+which versions are approved for use.
+
+
+RETIREMENT RULES
+
+A model version may be moved into the cast-away state when:
+
+1. it is no longer serving production traffic;
+2. it is no longer required for rollback;
+3. required evaluation and audit evidence has been preserved;
+4. legal or organizational retention requirements have been satisfied;
+5. dependent applications have migrated successfully;
+6. the AIBOM and model registry have been updated; and
+7. an accountable human has approved retirement where required.
+
+
+WHAT IS PRESERVED
+
+Casting away a deployable model version does not mean destroying
+governance history.
+
+The following evidence should be retained according to the approved
+retention policy:
+
+- model card;
+- AIBOM;
+- evaluation results;
+- deployment/change records;
+- migration evidence;
+- incident records;
+- risk decisions;
+- human approvals; and
+- retirement decision.
+
+The operational artifact can therefore leave the active environment
+while the evidence required for accountability remains available.
+
+
+COST OF KEEPING A VERSION PAST ITS SEASON
+
+Keeping unnecessary versions creates several costs.
+
+Disk and Storage Cost:
+Model artifacts, caches, snapshots, and associated files consume
+storage that must be maintained and protected.
+
+Catalog Clutter:
+Too many obsolete entries make the registry harder to navigate and can
+hide the versions that actually matter.
+
+Audit Surface:
+Every retained operational artifact may create additional questions
+about ownership, approval, security status, and retention.
+
+Security Exposure:
+Old dependencies may contain unsupported or vulnerable components.
+
+Operational Confusion:
+Administrators may accidentally select an obsolete model because it
+still appears available.
+
+Governance Cost:
+Teams must continue tracking assets that no longer provide operational
+value.
+
+
+ECCLESIASTES 3:6 REFLECTION
+
+Ecclesiastes 3:6 describes "a time to keep, and a time to cast away."
+
+I connect this principle to the decision to retire
+helpdesk-model-experimental-v0.
+
+There was a time when keeping the experimental version was useful
+because it supported learning and testing. Once the experiment has
+ended, its evidence has been preserved, and the version is no longer
+needed for production or rollback, continuing to keep it in the active
+registry no longer serves the system.
+
+I therefore set its retire_after date to August 31, 2026.
+
+Casting it away is not careless deletion. It is a deliberate lifecycle
+decision made after preserving the evidence that still has value.
+
+For me, the principle in Ecclesiastes means responsible stewardship
+includes knowing not only what deserves to be retained but also when an
+asset has completed its useful season. Removing obsolete operational
+versions reduces confusion, security exposure, and unnecessary
+maintenance while preserving the records needed for accountability.
+
+
+HUMAN ACCOUNTABILITY
+
+AI may help identify retirement candidates, summarize utilization, and
+highlight unsupported dependencies. It should not independently destroy
+an operational asset or approve disposal of records subject to legal,
+regulatory, or organizational retention requirements.
+
+The final retirement decision belongs to an authorized human owner.

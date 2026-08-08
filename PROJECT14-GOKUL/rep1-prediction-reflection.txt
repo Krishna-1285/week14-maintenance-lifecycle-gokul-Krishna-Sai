@@ -1,0 +1,49 @@
+Week 14 — Rep 1: Deterministic CVE Triage
+Student: Gokul Krishna Sai
+
+PRE-RUN PREDICTION
+
+Before executing patch_triage.py, I predict that CVE-2026-10122 will
+receive the EMERGENCY classification.
+
+My reasoning is that its CVSS score of 9.8 represents critical severity,
+and the feed identifies it as actively exploited through KEV. I expect
+the deterministic policy to treat the combination of critical severity
+and confirmed exploitation as more urgent than severity alone.
+
+I expect CVE-2026-10733 to remain a high priority because it has a CVSS
+score of 9.1 and active exploitation evidence. However, its lack of
+internet-facing exposure may prevent it from receiving the same tier as
+the highest-priority vulnerability.
+
+I expect CVE-2026-10477 to rank below CVE-2026-10733 even though it is
+internet-facing. Its CVSS score is lower at 7.5 and the supplied feed
+does not identify it as KEV.
+
+This is my prediction before executing the deterministic scorer. I will
+compare this reasoning with the actual output after running the script.
+
+POST-RUN REFLECTION
+
+The deterministic scorer confirmed my prediction. CVE-2026-10122 was
+classified as EMERGENCY, CVE-2026-10733 as HIGH, and CVE-2026-10477
+as MEDIUM.
+
+I defend the scorer's decision to place CVE-2026-10733 above
+CVE-2026-10477. CVE-2026-10733 has a CVSS score of 9.1 and is listed
+as actively exploited through KEV. Although it is not internet-facing,
+confirmed exploitation creates evidence of an immediate threat.
+CVE-2026-10477 is internet-facing, which increases exposure, but its
+CVSS score is 7.5 and the supplied data does not identify active
+exploitation.
+
+However, I would not treat the deterministic score as a substitute for
+human judgment. If CVE-2026-10477 affected a critical public-facing
+system containing sensitive information, its operational priority could
+reasonably be increased. The scorer provides a consistent baseline,
+while the administrator remains responsible for incorporating verified
+estate context and approving the maintenance schedule.
+
+This exercise showed me why prediction before measurement matters. My
+initial reasoning was tested against a repeatable scoring rule rather
+than being rewritten after seeing the result.

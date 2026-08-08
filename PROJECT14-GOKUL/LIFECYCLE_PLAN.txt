@@ -1,0 +1,579 @@
+WEEK 14 — AI SYSTEM LIFECYCLE AND MAINTENANCE PLAN
+Student: Gokul Krishna Sai
+System: AI IT Helpdesk Knowledge Assistant
+Plan Version: 1.0
+Status Date: August 8, 2026
+
+
+PURPOSE
+
+This lifecycle plan defines the maintenance, configuration, governance,
+migration, and retirement controls for an AI IT Helpdesk Knowledge
+Assistant.
+
+The service uses retrieval-augmented generation to provide internal
+employees and IT helpdesk analysts with answers grounded in approved IT
+knowledge. It is not authorized to independently perform privileged
+administrative actions, approve access, accept organizational risk, or
+make consequential employment or security decisions.
+
+The objective of this plan is to maintain a system that is not only
+available but also controlled, traceable, reversible, and governed
+throughout its lifecycle.
+
+
+============================================================
+1. PATCH AND VULNERABILITY POLICY
+============================================================
+
+Vulnerability triage will use a deterministic process as the auditable
+baseline. CVSS severity, known exploitation, internet exposure, and fix
+availability will be considered when prioritizing remediation.
+
+Triage tiers:
+
+EMERGENCY
+Critical vulnerabilities with evidence requiring accelerated action.
+Target response: within 24 hours or the earliest approved emergency
+maintenance window.
+
+HIGH
+Serious vulnerabilities requiring prioritized remediation.
+Target response: within the approved accelerated maintenance period.
+
+MEDIUM
+Vulnerabilities requiring remediation through the normal maintenance
+process unless verified system context justifies escalation.
+
+LOW
+Lower-priority vulnerabilities that remain tracked and reviewed.
+
+A vulnerability with has_fix=false must not be treated as though a patch
+exists. Appropriate action may include compensating controls, exposure
+reduction, additional monitoring, vendor workarounds, or isolation while
+waiting for an official fix.
+
+AI may assist with interpretation and prioritization, but the
+deterministic scorer remains the repeatable baseline.
+
+No AI agent may accept vulnerability risk.
+
+Risk acceptance requires an authorized human owner, documented reason,
+review/expiration date, and accountable human approval.
+
+
+============================================================
+2. CHANGE AND CONFIGURATION POLICY
+============================================================
+
+Every material production change must be reviewable and reversible.
+
+A change record must document:
+
+- change owner;
+- technical scope;
+- business/security reason;
+- implementation window;
+- pre-change checks;
+- implementation procedure;
+- validation criteria;
+- rollback triggers;
+- rollback procedure;
+- residual risks; and
+- accountable human approval.
+
+Emergency status does not eliminate the requirement for rollback
+planning.
+
+Configuration baselines will be maintained as code where practical.
+
+For the AI IT Helpdesk Knowledge Assistant, Ansible is used to represent
+approved configuration. Drift is detected using:
+
+ansible-playbook site.yml --check --diff
+
+The --check option detects proposed changes without immediately modifying
+the managed system. The --diff option provides evidence of the delta
+between actual and desired configuration.
+
+AI-specific drift must include the complete behavior-producing stack,
+including:
+
+- exact model ID;
+- prompt version;
+- retrieval configuration;
+- temperature;
+- token limits;
+- serving-engine flags;
+- quantization components;
+- runtime libraries;
+- GPU/runtime dependencies; and
+- other settings capable of altering output or throughput.
+
+A service returning HTTP 200 is not sufficient evidence that its AI
+behavior remains within the approved baseline.
+
+
+============================================================
+3. AI ASSET LIFECYCLE
+============================================================
+
+The AI service will follow five lifecycle stages.
+
+
+STAGE 1 — INVENTORY / INTAKE
+
+Required evidence:
+
+- exact base-model ID;
+- provider;
+- intended use;
+- data/knowledge sources;
+- prompt version;
+- retrieval configuration;
+- initial AIBOM;
+- accountable owner.
+
+Gate:
+The asset cannot proceed if identity, purpose, ownership, or important
+dependencies are unknown.
+
+
+STAGE 2 — EVALUATION
+
+Required evaluation includes:
+
+- groundedness;
+- hallucination rate;
+- human-label agreement;
+- latency;
+- helpdesk task quality;
+- security review;
+- retrieval behavior; and
+- out-of-scope behavior.
+
+Targets must never be represented as measured results.
+
+Gate:
+Blocking evaluation thresholds and security requirements must pass.
+
+
+STAGE 3 — APPROVAL / PROMOTION
+
+Promotion requires:
+
+- completed evaluation evidence;
+- successful security review;
+- successful rollback test;
+- approved model card;
+- current AIBOM;
+- production-data approval where applicable; and
+- accountable human production approval.
+
+AI cannot approve itself for production.
+
+
+STAGE 4 — OPERATION / MONITORING
+
+Production monitoring includes:
+
+- availability;
+- latency and throughput;
+- output-quality indicators;
+- retrieval performance;
+- configuration drift;
+- model/provider notices;
+- vulnerabilities;
+- behavioral regressions;
+- regulatory changes; and
+- incident evidence.
+
+Material changes trigger reevaluation rather than silent modification.
+
+
+STAGE 5 — RETIREMENT
+
+A version may be retired after:
+
+- production traffic has ended;
+- rollback dependency has ended;
+- dependent systems have migrated;
+- required evidence has been preserved;
+- retention requirements have been reviewed; and
+- accountable retirement approval has been obtained.
+
+Retirement removes obsolete operational assets while preserving required
+governance and audit evidence.
+
+
+============================================================
+4. GOVERNANCE ARTIFACTS
+============================================================
+
+MODEL CARD
+
+The governance-grade model card is maintained in:
+
+model_card.yaml
+
+It records:
+
+- exact base-model ID;
+- intended use;
+- users;
+- out-of-scope activities;
+- evaluation status;
+- promotion gates;
+- behavioral configuration;
+- human oversight;
+- risk status;
+- audit requirements; and
+- retirement information.
+
+Evaluation targets are explicitly marked as targets_not_measured until
+validated measurements exist.
+
+
+AIBOM
+
+The AI Bill of Materials is maintained in:
+
+aibom.cdx.json
+aibom-spdx-notes.txt
+
+The AIBOM inventories:
+
+- base-model dependency;
+- retrieval layer;
+- controlled knowledge source;
+- prompt configuration; and
+- serving configuration.
+
+The exact model ID must remain consistent across the model card, AIBOM,
+deployment configuration, and migration records.
+
+
+IMMUTABLE AUDIT TRAIL
+
+Final governance evidence should be preserved in approved immutable or
+WORM storage.
+
+Records include:
+
+- model cards;
+- AIBOM versions;
+- evaluation evidence;
+- change records;
+- risk acceptances;
+- migration evidence;
+- incident records;
+- retirement approvals; and
+- agent-assistance records.
+
+AI-generated summaries are not substitutes for authoritative records.
+
+
+============================================================
+5. FRAMEWORK MAP
+============================================================
+
+NIST AI RMF
+
+GOVERN:
+Human ownership, policies, model card, agent log, risk acceptance, and
+lifecycle controls establish accountability.
+
+MAP:
+Intended use, users, limitations, data sources, dependencies, and
+operational context establish the system's risk context.
+
+MEASURE:
+Groundedness, hallucination rate, human-label agreement, latency,
+security testing, and behavioral evaluation provide evidence.
+
+MANAGE:
+Promotion gates, change control, drift detection, migration, rollback,
+monitoring, and retirement convert identified risk into controlled
+action.
+
+
+EU AI ACT
+
+Current assessment:
+Based on the presently defined internal knowledge-assistance use case,
+the AI IT Helpdesk Knowledge Assistant is not automatically treated in
+this plan as an Annex III high-risk system.
+
+This is an operational assessment, not a permanent legal conclusion.
+
+Classification must be reassessed if the system is expanded into areas
+such as consequential employment decisions, employee evaluation,
+privileged-access decisions, or other regulated high-risk uses.
+
+Current-status note as of August 8, 2026:
+The EU high-risk implementation timeline has changed. Annex III
+high-risk obligations under the relevant Chapter III provisions are
+scheduled for December 2, 2027, while Annex I high-risk obligations are
+scheduled for August 2, 2028.
+
+Regulatory status must therefore be periodically reverified rather than
+treated as static.
+
+
+ISO/IEC 42001
+
+The lifecycle plan supports an AI management-system approach through
+documented ownership, risk management, controlled change, evaluation,
+monitoring, lifecycle evidence, and continual review.
+
+The model card, AIBOM, change records, agent log, and retirement records
+provide evidence supporting structured AI governance.
+
+Formal certification is not claimed by this lab.
+
+
+============================================================
+6. DEPRECATION AND RETIREMENT PLAN
+============================================================
+
+CURRENT MODEL DEPENDENCY
+
+Provider:
+Anthropic
+
+Retired Model:
+claude-sonnet-4-20250514
+
+Provider Retirement Date:
+June 15, 2026
+
+Recommended Successor:
+claude-sonnet-4-6
+
+Status:
+Migration required.
+
+
+MIGRATION PROCESS
+
+The migration process is documented in:
+
+model-migration-runbook.txt
+
+The process includes:
+
+1. dependency inventory;
+2. derivative-first discovery;
+3. successor qualification;
+4. prompt and retrieval compatibility testing;
+5. evaluation against existing promotion gates;
+6. security review;
+7. formal change approval;
+8. staged rollout;
+9. monitoring;
+10. rollback readiness;
+11. AIBOM/model-card update; and
+12. preservation of historical evidence.
+
+
+DERIVATIVE-FIRST RULE
+
+Fine-tuned or otherwise dependent derivatives must be identified before
+the base model disappears.
+
+A derivative may remain usable for inference while its base model is
+available even though retraining or recreation depends on access to the
+base.
+
+If the base retires before the organization has preserved the required
+dependencies, configuration, and migration path, the derivative may
+become operationally irrecoverable.
+
+Therefore, dependency discovery must occur before retirement forces the
+migration.
+
+
+RETIREMENT REGISTRY
+
+claude-sonnet-4-6
+Status: SUCCESSOR / LIVE CANDIDATE
+Decision: Keep subject to promotion gates.
+
+claude-sonnet-4-20250514
+Status: RETIRED PROVIDER DEPENDENCY / MIGRATION SOURCE
+Provider retirement: June 15, 2026
+Decision: Remove from active dependency and preserve historical evidence.
+
+helpdesk-model-experimental-v0
+Status: CAST AWAY
+retire_after: August 31, 2026
+Decision: Remove from the active registry after required evidence has
+been preserved.
+
+
+RETIREMENT COST CONTROL
+
+Keeping obsolete operational versions increases:
+
+- storage consumption;
+- catalog clutter;
+- audit surface;
+- security exposure;
+- maintenance workload; and
+- confusion about which model is approved.
+
+Historical evidence should remain available according to retention
+requirements even when the operational artifact is removed.
+
+
+============================================================
+THEOLOGICAL FOOTNOTE
+============================================================
+
+Ecclesiastes 3:1 and 3:6 teach that there is a season for keeping and a
+season for letting go.
+
+For this lifecycle plan, I apply that principle to
+helpdesk-model-experimental-v0. The experimental model had a useful
+season while it supported learning and evaluation. Once that purpose is
+complete, the required evidence is preserved, and the model is no longer
+needed for production or rollback, keeping it active creates more
+confusion and maintenance burden than value.
+
+I therefore intentionally set August 31, 2026 as its retire_after date.
+
+Casting away this obsolete operational version is not careless deletion.
+It is responsible stewardship: preserve what remains valuable for
+accountability, but do not continue carrying an asset whose useful
+season has ended.
+
+
+============================================================
+HUMAN ACCOUNTABILITY STATEMENT
+============================================================
+
+AI tools may assist with analysis, documentation, dependency discovery,
+testing suggestions, and evidence organization.
+
+They may not:
+
+- fabricate measured evaluation results;
+- sign a change approval;
+- accept vulnerability or business risk;
+- provide a human identity or signature;
+- make the final regulatory classification;
+- authorize production promotion; or
+- independently approve destruction of governed records.
+
+Accountability for these decisions remains with authorized human owners.
+
+============================================================
+COST ATTRIBUTION AND PREDICTIVE COST GOVERNANCE
+============================================================
+
+COST ATTRIBUTION
+
+The AI service should maintain identifiable usage boundaries so that
+model consumption can be attributed to the responsible application or
+project.
+
+Where the AI platform does not provide resource-level cost-allocation
+tags, the project should use the closest available attribution controls,
+such as a dedicated project, named API key, workload identity, or
+application-specific usage logs.
+
+For example, a dedicated API key/project identifier can associate model
+requests with the AI IT Helpdesk Knowledge Assistant. This does not
+provide the same capability as native resource-level billing tags, so
+that limitation must be documented rather than describing the identifier
+as a billing tag.
+
+Usage records should capture, where available:
+
+- model ID;
+- timestamp;
+- application/project identifier;
+- input tokens;
+- output tokens;
+- total tokens;
+- request status; and
+- applicable pricing tier.
+
+
+PREDICTIVE COST MODEL
+
+A zero-dollar observed charge does not mean that the workload has no
+economic consumption. Free-tier usage still consumes tokens and should
+be modeled using the applicable published rates when performing capacity
+and cost planning.
+
+Estimated model cost should be calculated as:
+
+Estimated Cost =
+(Input Tokens / 1,000,000 × Input Rate per Million Tokens)
++
+(Output Tokens / 1,000,000 × Output Rate per Million Tokens)
+
+Example:
+
+If a workload uses:
+
+Input tokens  = 2,000,000
+Output tokens = 500,000
+
+and the applicable published rates at the time of analysis are:
+
+Input rate  = $X per 1,000,000 tokens
+Output rate = $Y per 1,000,000 tokens
+
+then:
+
+Estimated Cost =
+(2 × $X) + (0.5 × $Y)
+
+The actual current provider pricing must be checked at the time the
+forecast is produced because model pricing and tiers can change.
+
+
+FREE-TIER DISTINCTION
+
+Three values should remain separate:
+
+1. Observed billed cost
+   What the provider actually charged.
+
+2. Metered consumption
+   The actual token/request usage generated by the workload.
+
+3. Modeled equivalent cost
+   What the same measured consumption would cost under the applicable
+   paid pricing assumptions.
+
+Therefore, if the provider reports $0 because the workload is within a
+free tier, the project should report $0 as the observed billed cost while
+still calculating a modeled equivalent cost for planning purposes.
+
+This avoids falsely reporting a charge that did not occur while still
+demonstrating understanding of token-based AI economics.
+
+
+COST GOVERNANCE
+
+Cost should be reviewed alongside technical capacity. Unexpected growth
+in request volume, input context, retrieved documents, or generated
+output can increase token consumption even when request count remains
+stable.
+
+Cost monitoring should therefore consider:
+
+- requests per period;
+- average input tokens per request;
+- average output tokens per request;
+- total token consumption;
+- projected paid-tier cost;
+- model changes;
+- context-window growth; and
+- abnormal usage patterns.
+
+Human owners remain responsible for budget thresholds and decisions
+about capacity, model selection, or service restrictions.

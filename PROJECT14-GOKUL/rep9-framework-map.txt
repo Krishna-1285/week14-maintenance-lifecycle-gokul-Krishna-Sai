@@ -1,0 +1,223 @@
+Week 14 — Rep 9: Framework Mapping
+Student: Gokul Krishna Sai
+System: AI IT Helpdesk Knowledge Assistant
+
+PURPOSE
+
+This framework mapping connects the technical and governance controls
+implemented throughout the Week 14 project with established security,
+risk-management, and AI-governance practices.
+
+The mapping demonstrates that maintenance controls should work together
+across vulnerability management, configuration management, AI
+governance, supply-chain visibility, change control, and lifecycle
+management.
+
+
+1. VULNERABILITY PRIORITIZATION
+
+Project Evidence:
+- cve_feed.json
+- patch_triage.py
+- rep1-prediction-reflection.txt
+- rep2-ai-triage-reflection.txt
+- rep3-change-record.txt
+
+Framework Area:
+NIST Cybersecurity Framework (CSF) — Identify, Protect, Respond
+
+Control Intent:
+Vulnerabilities should be identified, prioritized using evidence, and
+remediated according to organizational risk.
+
+Project Application:
+The deterministic scorer uses CVSS, KEV status, exposure, and fix
+availability to establish a repeatable priority. AI provides an
+additional analytical perspective, but a human remains responsible for
+the actual maintenance schedule and risk decision.
+
+
+2. CONFIGURATION AND DRIFT MANAGEMENT
+
+Project Evidence:
+- site.yml
+- rep4-drift-reflection.txt
+- Rep4 Ansible drift screenshots
+
+Framework Area:
+NIST CSF — Protect
+CIS Controls — Secure Configuration of Enterprise Assets and Software
+
+Control Intent:
+Organizations should establish, maintain, and monitor approved
+configuration baselines.
+
+Project Application:
+The Ansible playbook defines the desired state for the AI helpdesk
+configuration. Running:
+
+ansible-playbook site.yml --check --diff
+
+detects deviations without immediately modifying the system. The
+deliberately introduced temperature=0.95 demonstrated that behavioral
+AI configuration can drift even while the service remains available.
+
+
+3. AI BEHAVIOR-PRODUCING STACK
+
+Project Evidence:
+- rep5-ai-stack-drift.txt
+- site.yml
+
+Framework Area:
+NIST AI Risk Management Framework (AI RMF) — Measure and Manage
+
+Control Intent:
+Organizations should identify and manage technical conditions that can
+alter AI performance and behavior.
+
+Project Application:
+The project recognizes prompts, inference settings, serving-engine
+configuration, quantization components, runtime dependencies, and GPU
+drivers as part of the controlled AI stack. Availability alone is not
+sufficient evidence that the AI system is operating according to its
+approved behavioral baseline.
+
+
+4. MODEL GOVERNANCE
+
+Project Evidence:
+- model_card.yaml
+- rep6-model-card-reflection.txt
+
+Framework Area:
+NIST AI RMF — Govern, Map, Measure, Manage
+
+Control Intent:
+AI systems require documented purpose, limitations, evaluation
+criteria, human oversight, and lifecycle controls.
+
+Project Application:
+The model card documents the intended use, intended users, out-of-scope
+activities, exact base-model ID, evaluation targets, promotion gates,
+human oversight, risk status, and retirement information.
+
+The evaluation status is recorded as targets_not_measured rather than
+misrepresenting targets as actual measured performance.
+
+
+5. AI SUPPLY-CHAIN INVENTORY
+
+Project Evidence:
+- aibom.cdx.json
+- aibom-spdx-notes.txt
+- rep7-aibom-reflection.txt
+
+Framework Area:
+NIST CSF — Identify
+Software/AI Supply-Chain Risk Management
+
+Control Intent:
+Important technology dependencies should be inventoried so that
+organizations can identify exposure when components change, become
+vulnerable, or reach end of support.
+
+Project Application:
+The AIBOM records the exact base model, retrieval layer, knowledge
+source, prompt configuration, and serving configuration.
+
+The exact model ID provides traceability between the AIBOM and the
+governance model card.
+
+
+6. MODEL MIGRATION AND PROVIDER EXIT
+
+Project Evidence:
+- model-migration-runbook.txt
+- rep8-migration-reflection.txt
+
+Framework Area:
+NIST AI RMF — Govern and Manage
+NIST CSF — Respond and Recover
+
+Control Intent:
+Organizations should prepare for technology changes and maintain
+recovery options when critical dependencies become unavailable or
+unsuitable.
+
+Project Application:
+The migration runbook includes dependency discovery, successor
+qualification, regression testing, staged rollout, rollback triggers,
+inventory updates, and preservation of historical evidence.
+
+A successor model is treated as a candidate until evaluation and human
+approval are complete.
+
+
+7. CHANGE CONTROL AND HUMAN RISK ACCEPTANCE
+
+Project Evidence:
+- rep3-change-record.txt
+- agent-log.txt
+
+Framework Area:
+NIST CSF — Govern and Protect
+Change and Risk Management
+
+Control Intent:
+Significant technical changes should have identifiable ownership,
+review, rollback capability, and documented risk decisions.
+
+Project Application:
+The emergency change record identifies implementation and rollback
+procedures while deliberately leaving human risk-acceptance fields for
+an authorized decision-maker.
+
+AI may help organize evidence but cannot fabricate a person's approval,
+signature, identity, or risk acceptance.
+
+
+8. AI TRANSPARENCY AND ACCOUNTABILITY
+
+Project Evidence:
+- agent-log.txt
+- Rep 1 through Rep 8 reflections
+
+Framework Area:
+NIST AI RMF — Govern
+
+Control Intent:
+Organizations should establish accountability for AI-assisted
+activities and distinguish automated assistance from human decisions.
+
+Project Application:
+The agent log records where AI was used, where AI was limited, what I
+personally executed or verified, and which decisions remained under
+human control.
+
+This provides a transparent record rather than presenting AI-assisted
+work as entirely autonomous or entirely human-produced.
+
+
+OVERALL REFLECTION
+
+The frameworks reinforce a common principle: effective maintenance
+requires evidence, repeatability, traceability, and accountable human
+decision-making.
+
+The deterministic vulnerability scorer provides repeatability. Ansible
+provides configuration-state evidence. The model card provides
+governance boundaries and promotion gates. The AIBOM provides dependency
+traceability. The migration runbook provides continuity and rollback
+planning. The agent log records the boundary between AI assistance and
+human responsibility.
+
+The most important connection is that AI governance cannot be separated
+from ordinary IT operations. An AI service still requires vulnerability
+management, configuration control, change management, dependency
+inventory, testing, recovery planning, and accountable ownership.
+
+At the same time, AI introduces additional behavioral dependencies such
+as model identity, prompts, retrieval configuration, and generation
+parameters. These must also be governed if the organization expects the
+system to remain reproducible and trustworthy.
